@@ -1,0 +1,39 @@
+{
+  "name": "health-agent",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "dev:debug": "HEALTH_AGENT_DEBUG=1 next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "db:check": "node -e \"const Database=require('better-sqlite3'); const fs=require('fs'); const os=require('os'); const path=require('path'); const runtimeHome=process.env.HEALTH_AGENT_HOME||path.join(os.homedir(),'.health-agent'); const dbPath=process.env.HEALTH_AGENT_DB_PATH||path.join(runtimeHome,'sqlite','health-agent.sqlite'); fs.mkdirSync(path.dirname(dbPath),{recursive:true}); const db=new Database(dbPath); console.log(db.prepare('select 1 as ok').get()); db.close();\"",
+    "repo:smoke": "tsx ./scripts/repo-smoke.ts",
+    "tools:smoke": "tsx ./scripts/tools-smoke.ts",
+    "mvp:smoke": "tsx ./scripts/mvp-smoke.ts",
+    "agent:regression": "tsx ./scripts/agent-regression.ts"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.1.39",
+    "@langchain/langgraph": "^1.2.8",
+    "better-sqlite3": "^12.8.0",
+    "langchain": "^1.3.1",
+    "next": "16.2.3",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.3",
+    "tailwindcss": "^4",
+    "tsx": "^4.20.6",
+    "typescript": "^5"
+  }
+}
